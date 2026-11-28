@@ -4,11 +4,10 @@ const kStyle = constants.kStyle;
 
 // Test Constant includes:
 const testConstants = require('./resources/testConstants');
-const kTestTrackId                      = testConstants.kTestTrackId;
-const kTestTrackPlayArrowId             = testConstants.kTestTrackPlayArrowId;
-const kVisibilityHiddenWithoutSemicolon = testConstants.kVisibilityHiddenWithoutSemicolon;
-const kVisibilityHiddenWithSemicolon    = testConstants.kVisibilityHiddenWithSemicolon;
-const kVisibilityVisible                = testConstants.kVisibilityVisible;
+const kTestTrackId          = testConstants.kTestTrackId;
+const kTestTrackPlayArrowId = testConstants.kTestTrackPlayArrowId;
+const kVisibilityHidden     = testConstants.kVisibilityHidden;
+const kVisibilityVisible    = testConstants.kVisibilityVisible;
 
 // Function includes:
 const audioManager = require('./environment/audioManager');
@@ -31,12 +30,12 @@ test(`passing false to setPlayArrowVisibility() sets the play arrow of a track i
 
     setPlayArrowVisibility(kTestTrackId, kShouldNotBeVisible);
 
-    expect(playArrow.getAttribute(kStyle)).toBe(kVisibilityHiddenWithoutSemicolon);
+    expect(playArrow.getAttribute(kStyle)).toBe(kVisibilityHidden);
 }); /* passing false to setPlayArrowVisibility() sets the play arrow of a track invisible */
 
 test(`passing true to setPlayArrowVisibility() sets the play arrow of a track visible`, () => {
     const playArrow = document.getElementById(kTestTrackPlayArrowId);
-    expect(playArrow.getAttribute(kStyle)).toBe(kVisibilityHiddenWithSemicolon);
+    expect(playArrow.getAttribute(kStyle)).toBe(kVisibilityHidden);
 
     setPlayArrowVisibility(kTestTrackId, kShouldBeVisible);
 
