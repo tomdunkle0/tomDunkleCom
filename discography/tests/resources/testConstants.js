@@ -12,20 +12,14 @@ const kPrefixTrackNumber   = constants.kPrefixTrackNumber;
 const kPrefixTrackTitle    = constants.kPrefixTrackTitle;
 
 // Miscellaneous constants:
-const kAudioElementNodeName             = "AUDIO";
-const kClosingParenthesis               = ")";
-const kEventTypePlay                    = "play";
-const kListCounterSuffix                = ".)";
-const kOpeningParenthesis               = "(";
-const kTestTrackIdSuffix                = "RunThatTurkey";
-// TODO: This discrepancy of some strings having the semicolon and some strings not having
-//        it originated because the hardcoded HTML in getDiscographyContent() includes the
-//        semicolons, but setPlayArrowVisibility() applies strings without the semicolons
-//        to the style attribute of the play arrow objects. Update the production code to be
-//        consistent so that there is no longer a need to define two separate strings here.
-const kVisibilityHiddenWithoutSemicolon = "visibility: hidden";
-const kVisibilityHiddenWithSemicolon    = "visibility: hidden;";
-const kVisibilityVisible                = "visibility: visible";
+const kAudioElementNodeName = "AUDIO";
+const kClosingParenthesis   = ")";
+const kEventTypePlay        = "play";
+const kListCounterSuffix    = ".)";
+const kOpeningParenthesis   = "(";
+const kTestTrackIdSuffix    = "RunThatTurkey";
+const kVisibilityHidden     = "visibility: hidden;";
+const kVisibilityVisible    = "visibility: visible;";
 
 // Compound constants:
 const kTestTrackDurationId  = kPrefixTrackDuration + kTestTrackIdSuffix;
@@ -46,7 +40,6 @@ module.exports =
     kTestTrackNumberId,
     kTestTrackPlayArrowId,
     kTestTrackTitleId,
-    kVisibilityHiddenWithoutSemicolon,
-    kVisibilityHiddenWithSemicolon,
+    kVisibilityHidden,
     kVisibilityVisible
 };

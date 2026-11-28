@@ -16,11 +16,10 @@ const kStyle                     = constants.kStyle;
 
 // Test Constant includes:
 const testConstants = require('./resources/testConstants');
-const kEventTypePlay                    = testConstants.kEventTypePlay;
-const kTestTrackPlayArrowId             = testConstants.kTestTrackPlayArrowId;
-const kVisibilityHiddenWithSemicolon    = testConstants.kVisibilityHiddenWithSemicolon;
-const kVisibilityHiddenWithoutSemicolon = testConstants.kVisibilityHiddenWithoutSemicolon;
-const kVisibilityVisible                = testConstants.kVisibilityVisible;
+const kEventTypePlay        = testConstants.kEventTypePlay;
+const kTestTrackPlayArrowId = testConstants.kTestTrackPlayArrowId;
+const kVisibilityHidden     = testConstants.kVisibilityHidden;
+const kVisibilityVisible    = testConstants.kVisibilityVisible;
 
 // Function includes:
 const audioManager = require('./environment/audioManager');
@@ -53,7 +52,7 @@ describe(`after calling addPlayEventListenerForEachAudioPlayer(), dispatching a 
             "'%s' becomes visible when a play event is dispatched to '%s'",
             (playArrowId, audioPlayerId) => {
         const playArrow = document.getElementById(playArrowId);
-        expect(playArrow.getAttribute(kStyle)).toBe(kVisibilityHiddenWithSemicolon);
+        expect(playArrow.getAttribute(kStyle)).toBe(kVisibilityHidden);
 
         addPlayEventListenerForEachAudioPlayer();
 
@@ -67,14 +66,14 @@ test(`after calling addPlayEventListenerForEachAudioPlayer() and dispatching a p
         audio player, dispatching another event to another audio player hides the play arrow of the
         first track of the first player`, () => {
     const playArrow = document.getElementById(kTestTrackPlayArrowId);
-    expect(playArrow.getAttribute(kStyle)).toBe(kVisibilityHiddenWithSemicolon);
+    expect(playArrow.getAttribute(kStyle)).toBe(kVisibilityHidden);
 
     addPlayEventListenerForEachAudioPlayer();
 
     dispatchEventToAudioPlayer(kPlayer1320, kEventTypePlay); // First album; contains test track.
     expect(playArrow.getAttribute(kStyle)).toBe(kVisibilityVisible);
     dispatchEventToAudioPlayer(kPlayerPsynkhole, kEventTypePlay); // Second album.
-    expect(playArrow.getAttribute(kStyle)).toBe(kVisibilityHiddenWithoutSemicolon);
+    expect(playArrow.getAttribute(kStyle)).toBe(kVisibilityHidden);
 }); /* after calling addPlayEventListenerForEachAudioPlayer() and dispatching a play event to an
         audio player, dispatching another event to another audio player hides the play arrow of the
         first track of the first player */
