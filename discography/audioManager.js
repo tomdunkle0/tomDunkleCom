@@ -461,8 +461,8 @@ function setPlayArrowVisibility(trackId, shouldBeVisible)
       && !isUnpopulated(playArrow)
        )
     {
-        const visibility = shouldBeVisible ? "visibility: visible;" : "visibility: hidden;";
-        playArrow.setAttribute(kStyle, visibility);
+        const styleValue = shouldBeVisible ? "visibility: visible;" : "visibility: hidden;";
+        playArrow.setAttribute(kStyle, styleValue);
     }
 } // setPlayArrowVisibility()
 
