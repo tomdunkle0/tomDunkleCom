@@ -6,10 +6,10 @@ const kStyle               = constants.kStyle;
 
 // Test Constant includes:
 const testConstants = require('./resources/testConstants');
-const kEventTypePlay                    = testConstants.kEventTypePlay;
-const kTestTrackPlayArrowId             = testConstants.kTestTrackPlayArrowId;
-const kVisibilityHiddenWithoutSemicolon = testConstants.kVisibilityHiddenWithoutSemicolon;
-const kVisibilityVisible                = testConstants.kVisibilityVisible;
+const kEventTypePlay        = testConstants.kEventTypePlay;
+const kTestTrackPlayArrowId = testConstants.kTestTrackPlayArrowId;
+const kVisibilityHidden     = testConstants.kVisibilityHidden;
+const kVisibilityVisible    = testConstants.kVisibilityVisible;
 
 // Function includes:
 const audioManager = require('./environment/audioManager');
@@ -54,6 +54,6 @@ test(`given one track playing, passing an ended event to the corresponding audio
 
     dispatchEventToAudioPlayer(kPlayer1320, kEventTypeTrackEnded);
 
-    expect(testTrackPlayArrow.getAttribute(kStyle)).toBe(kVisibilityHiddenWithoutSemicolon);
+    expect(testTrackPlayArrow.getAttribute(kStyle)).toBe(kVisibilityHidden);
 }); /* given one track playing, passing an ended event to the corresponding audio player causes the
         play arrow of the first track to become invisible */

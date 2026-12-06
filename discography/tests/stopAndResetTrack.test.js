@@ -5,11 +5,11 @@ const kStyle      = constants.kStyle;
 
 // Test Constant includes:
 const testConstants = require('./resources/testConstants');
-const kEventTypePlay                    = testConstants.kEventTypePlay;
-const kTestTrackId                      = testConstants.kTestTrackId;
-const kTestTrackPlayArrowId             = testConstants.kTestTrackPlayArrowId;
-const kVisibilityHiddenWithoutSemicolon = testConstants.kVisibilityHiddenWithoutSemicolon;
-const kVisibilityVisible                = testConstants.kVisibilityVisible;
+const kEventTypePlay        = testConstants.kEventTypePlay;
+const kTestTrackId          = testConstants.kTestTrackId;
+const kTestTrackPlayArrowId = testConstants.kTestTrackPlayArrowId;
+const kVisibilityHidden     = testConstants.kVisibilityHidden;
+const kVisibilityVisible    = testConstants.kVisibilityVisible;
 
 // Function includes:
 const audioManager = require('./environment/audioManager');
@@ -32,6 +32,6 @@ test(`given the id of a track that is currently playing, stopAndResetTrack() set
 
     stopAndResetTrack(kTestTrackId);
 
-    expect(testTrackPlayArrow.getAttribute(kStyle)).toBe(kVisibilityHiddenWithoutSemicolon);
+    expect(testTrackPlayArrow.getAttribute(kStyle)).toBe(kVisibilityHidden);
 }); /* given the id of a track that is currently playing, stopAndResetTrack() sets the visibility
         of the associated play arrow to invisible */
