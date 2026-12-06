@@ -455,17 +455,14 @@ function setEventCallbacksOnTrackTextDivs()
 
 function setPlayArrowVisibility(trackId, shouldBeVisible)
 {
-    if ( !isUnpopulated(trackId)
-      && !isUnpopulated(shouldBeVisible)
+    const playArrowId = kPrefixPlayArrow + removeFirstCharacter(trackId);
+    const playArrow = document.getElementById(playArrowId);
+    if ( !isUnpopulated(shouldBeVisible)
+      && !isUnpopulated(playArrow)
        )
     {
-        const playArrowId = kPrefixPlayArrow + removeFirstCharacter(trackId);
-        const playArrow = document.getElementById(playArrowId);
-        if (playArrow !== null)
-        {
-            const visibility = shouldBeVisible ? "visibility: visible;" : "visibility: hidden;";
-            playArrow.setAttribute(kStyle, visibility);
-        }
+        const visibility = shouldBeVisible ? "visibility: visible;" : "visibility: hidden;";
+        playArrow.setAttribute(kStyle, visibility);
     }
 } // setPlayArrowVisibility()
 
